@@ -1,0 +1,13 @@
+appraise "rails-6.1" do
+  gem "rails", "~> 6.1.0"
+
+  # NOTE: gemfiles/rails_6.1.gemfile also needs its inherited `gem "sqlite3"`
+  # line hand-pinned to "~> 1.4" after every `appraisal generate` - Rails
+  # 6.1's adapter targets the old sqlite3 gem API, and Appraisal can't
+  # override a gem the main Gemfile already declares from inside an
+  # `appraise` block (duplicate gem error). See that file for details.
+end
+
+appraise "rails-7" do
+  gem "rails", "~> 7.0"
+end

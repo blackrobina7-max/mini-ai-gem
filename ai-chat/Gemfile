@@ -1,0 +1,36 @@
+source "https://rubygems.org"
+git_source(:github) { |repo| "https://github.com/#{repo}.git" }
+
+# Specify your gem's dependencies in ai-chat.gemspec.
+gemspec
+
+gem "puma"
+
+gem "sqlite3"
+
+gem "sprockets-rails"
+
+# The dummy app's boot.rb requires these explicitly for Rails 6.1 compat on
+# Ruby 3.4+ (they stopped being auto-loadable default gems there) - harmless,
+# already-satisfied requires on newer Rails.
+gem "logger"
+gem "bigdecimal"
+gem "mutex_m"
+
+group :development, :test do
+  # ~> 6.0 to stay compatible across the full Rails 6.1-7.x range this gem
+  # supports - rspec-rails 8.x sets ActionController config keys that don't
+  # exist before Rails 7.1.
+  gem "rspec-rails", "~> 6.0"
+  gem "appraisal"
+  gem "rubocop", require: false
+  gem "rubocop-rails-omakase", require: false
+
+  # Not a runtime dependency of the gem itself (see ai-chat.gemspec) - only
+  # needed here so our own specs can exercise AiWidget::LLM::AnthropicClient
+  # against real Anthropic SDK types (verifying doubles).
+  gem "anthropic", "~> 1.0"
+end
+
+# Start debugger with binding.b [https://github.com/ruby/debug]
+# gem "debug", ">= 1.0.0"

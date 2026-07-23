@@ -1,0 +1,44 @@
+<div id="<%= container_id %>" class="ai-widget" data-ai-widget data-ai-widget-endpoint="<%= endpoint %>">
+  <div id="<%= container_id %>-panel" class="ai-widget__panel" data-ai-widget-panel hidden>
+    <div class="ai-widget__header">
+      <svg class="ai-widget__header-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z" fill="currentColor"></path>
+      </svg>
+      <span class="ai-widget__header-title"><%= title %></span>
+      <button type="button" class="ai-widget__close" data-ai-widget-close aria-label="Close chat">&times;</button>
+    </div>
+
+    <div class="ai-widget__messages" data-ai-widget-messages role="log" aria-live="polite"></div>
+
+    <form class="ai-widget__form" data-ai-widget-form>
+      <label class="ai-widget__label" for="<%= container_id %>-input" hidden>Message</label>
+      <input
+        id="<%= container_id %>-input"
+        type="text"
+        class="ai-widget__input"
+        data-ai-widget-input
+        autocomplete="off"
+        placeholder="Ask me anything&hellip;"
+      >
+      <button type="submit" class="ai-widget__send" data-ai-widget-send aria-label="Send message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="currentColor"></path></svg>
+      </button>
+    </form>
+  </div>
+
+  <button
+    type="button"
+    class="ai-widget__launcher"
+    data-ai-widget-launcher
+    aria-expanded="false"
+    aria-controls="<%= container_id %>-panel"
+    aria-label="<%= title %>"
+  >
+    <svg class="ai-widget__launcher-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z" fill="currentColor"></path>
+    </svg>
+  </button>
+</div>
+
+<%= content_tag(:style, style.html_safe, nonce: (content_security_policy_nonce rescue nil)) %>
+<%= javascript_tag(script.html_safe, nonce: true) %>

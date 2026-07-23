@@ -1,0 +1,220 @@
+/*
+ * Floating chat-bubble styles for the AiWidget widget: a launcher button
+ * fixed in the bottom-right corner that toggles a chat panel above it.
+ * Colors/spacing ship with a real default look, but every color is a CSS
+ * custom property on .ai-widget so host apps can re-theme by overriding
+ * them - no fighting specificity, no CSS framework dependency.
+ */
+.ai-widget {
+  --ai-widget-color: #4f46e5;
+  --ai-widget-color-hover: #4338ca;
+  --ai-widget-on-color: #fff;
+  --ai-widget-bg: #fff;
+  --ai-widget-log-bg: #f8fafc;
+  --ai-widget-border: #e2e8f0;
+  --ai-widget-text: #0f172a;
+  --ai-widget-muted: #94a3b8;
+  --ai-widget-error: #b00020;
+
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 9999;
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.ai-widget *,
+.ai-widget *::before,
+.ai-widget *::after {
+  box-sizing: inherit;
+}
+
+.ai-widget__launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--ai-widget-color);
+  color: var(--ai-widget-on-color);
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.ai-widget__launcher:hover {
+  transform: scale(1.08);
+}
+
+.ai-widget__launcher:active {
+  transform: scale(0.92);
+}
+
+.ai-widget__launcher-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.ai-widget__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-width: calc(100vw - 2rem);
+  height: 440px;
+  max-height: calc(100vh - 8rem);
+  background: var(--ai-widget-bg);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+}
+
+.ai-widget__panel[hidden] {
+  display: none;
+}
+
+.ai-widget__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  background: var(--ai-widget-color);
+  color: var(--ai-widget-on-color);
+}
+
+.ai-widget__header-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.ai-widget__header-title {
+  flex: 1;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ai-widget__close {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.8;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ai-widget__close:hover {
+  opacity: 1;
+}
+
+.ai-widget__messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  padding: 0.875rem;
+  background: var(--ai-widget-log-bg);
+}
+
+.ai-widget__message {
+  max-width: 85%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ai-widget__message--user {
+  align-self: flex-end;
+  border-bottom-right-radius: 0.25rem;
+  background: var(--ai-widget-color);
+  color: var(--ai-widget-on-color);
+}
+
+.ai-widget__message--assistant {
+  align-self: flex-start;
+  border: 1px solid var(--ai-widget-border);
+  border-bottom-left-radius: 0.25rem;
+  background: var(--ai-widget-bg);
+  color: var(--ai-widget-text);
+}
+
+.ai-widget__message--error {
+  color: var(--ai-widget-error);
+  border-color: var(--ai-widget-error);
+}
+
+.ai-widget__form {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  border-top: 1px solid var(--ai-widget-border);
+  background: var(--ai-widget-bg);
+}
+
+.ai-widget__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--ai-widget-border);
+  border-radius: 9999px;
+  color: var(--ai-widget-text);
+  background: var(--ai-widget-bg);
+  font: inherit;
+  outline: none;
+}
+
+.ai-widget__input::placeholder {
+  color: var(--ai-widget-muted);
+}
+
+.ai-widget__input:focus {
+  border-color: var(--ai-widget-color);
+}
+
+.ai-widget__send {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--ai-widget-color);
+  color: var(--ai-widget-on-color);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.ai-widget__send:hover {
+  background: var(--ai-widget-color-hover);
+}
+
+.ai-widget__send:active {
+  transform: scale(0.9);
+}
+
+.ai-widget__send svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ai-widget__send:disabled,
+.ai-widget__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
